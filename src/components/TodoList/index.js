@@ -32,13 +32,13 @@ console.log(el);
             <input
               className="py-2 px-2 rounded outline-none"
               onChange={(e)=>handleChangeNew(e)}
-              defaultValue={el.email}
+              defaultValue={el.empName}
               type="text"
             />
           ) : (
-            <h1>{el.email}</h1>
+            <h1>{el.empName}</h1>
           )}
-          
+          {/* <h1>{el.empName}</h1> */}
         </div>
 
         <div className="flex pt-2">

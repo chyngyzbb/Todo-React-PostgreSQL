@@ -5,7 +5,7 @@ import axios from "axios";
 const Todo = () => {
   const [value, setValue] = useState("");
   const [todos, setTodos] = useState([]);
-  const API = "http://localhost:8080/api/employees";
+  const API = "http://localhost:8080/api/emp";
 
   console.log(todos);
 
@@ -13,7 +13,7 @@ const Todo = () => {
   
   const getAllTasks = async () => {
     try {
-      const response = await axios(API);
+      const response = await axios(`${API}/get/employee`);
       setTodos(response.data);
       console.log(response);
       
@@ -29,9 +29,9 @@ const Todo = () => {
   };
 
   const handleClick = async () => {
-    const newTitle={email:value,isDone:false}
+    const newTitle={empName:value,isDone:false}
     try {
-      await axios.post(API,newTitle);
+      await axios.post(API+`/create`,newTitle);
       getAllTasks();
     } catch (e) {
       console.log(e);
@@ -40,16 +40,16 @@ const Todo = () => {
 
   const deleteTodo = async (id) => {
     try {
-      await axios.delete(`${API}/${id}`);
+      await axios.delete(`${API}/delete/employee?id=${id}`);
       getAllTasks();
     } catch (e) {
       console.log(e);
     }
   };
 
-  const updateTodo = async (id, newTitle,status) => {
+  const updateTodo = async (_id, newTitle,status) => {
     try {
-      await axios.put(`${API}/${id}`, { email: newTitle,isDone:status });
+      await axios.put(`${API}/update`, {id:_id, empName: newTitle,isDone:status });
       getAllTasks();
     } catch (e) {
       console.log(e);
@@ -61,7 +61,7 @@ const Todo = () => {
     const res={...found,isDone:!found.isDone}
     try {
       await axios.put(
-        `${API}/${id}`,
+        `${API}/update`,
         res
       );
       getAllTasks();
